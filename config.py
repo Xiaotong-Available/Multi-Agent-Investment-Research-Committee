@@ -154,7 +154,7 @@ TRAP_THRESHOLDS = {
 LLM_CONFIG = {
     "provider": "deepseek",  # deepseek, glm, openai, dummy
     "model_name": "deepseek-chat",  # 默认使用chat（速度快、成本低），核心专家动态切换到reasoner
-    "api_key": "sk-dad03f36107f416d82d8648ef49fb760",  # 从环境变量读取或在此填入
+    "api_key": "",  # 从环境变量读取或在此填入
     "api_base": "https://api.deepseek.com/v1/chat/completions",
     "max_tokens": 8192,  # 8K足够容纳trap_spec完整输出
     "temperature": 0.3,
