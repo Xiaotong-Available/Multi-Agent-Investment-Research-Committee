@@ -1,0 +1,2 @@
+{"case_id": "example_001", "agent": "buffett", "stock": "sh.600519", "date": "2008-10-01", "evidence": {"pe": 15, "roe": 0.25, "moat": "strong_brand"}, "decision": "BUY", "confidence": 0.9, "outcome": {"return_1y": 1.2, "return_3y": 3.5}, "lesson": "危机中买入优质公司"}
+{"case_id": "example_002", "agent": "soros", "stock": "sz.000001", "date": "2015-05-01", "evidence": {"narrative": "杠杆牛市", "valuation_expansion": 2.0}, "decision": "REJECT", "confidence": 0.85, "outcome": {"return_1m": -0.3, "return_3m": -0.5}, "lesson": "叙事泡沫破裂时迅速离场"}
