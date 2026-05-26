@@ -1,0 +1,35 @@
+[
+  {
+    "policy_id": "enforce_belief_update",
+    "if_case_tags": [
+      "merger",
+      "high_valuation",
+      "cyclical",
+      "financial",
+      "transformation",
+      "tech",
+      "data_quality_issue",
+      "industry:橡胶和塑料制品业"
+    ],
+    "action": "强制在辩论后运行 BeliefUpdater，关键缺口未补时 confidence_cap=0.55",
+    "trigger": "belief_discipline < 0.4",
+    "trigger_count": 5,
+    "created_at": "2026-04-19T22:19:44.923153",
+    "last_triggered": "2026-05-26T12:56:22.233577"
+  },
+  {
+    "policy_id": "raise_secretary_priority",
+    "if_case_tags": [
+      "merger",
+      "financial",
+      "transformation",
+      "tech",
+      "industry:D44电力、热力生产和供应业"
+    ],
+    "action": "提高 DataSecretary 和 SecretarySolver 优先级",
+    "trigger": "task_closure < 0.6",
+    "trigger_count": 18,
+    "created_at": "2026-04-20T10:12:40.045530",
+    "last_triggered": "2026-05-26T12:56:22.230530"
+  }
+]

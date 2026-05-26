@@ -1,0 +1,109 @@
+{
+  "case_id": "sh_601991_2025-04-15",
+  "timestamp": "2026-04-21T17:34:15.936105",
+  "tags": [
+    "merger",
+    "cyclical",
+    "financial",
+    "transformation",
+    "tech",
+    "industry:D44电力、热力生产和供应业"
+  ],
+  "final_action": "BUY",
+  "process_score": 0.764,
+  "dimension_scores": {
+    "evidence_quality": 0.836,
+    "task_closure": 0.156,
+    "debate_effectiveness": 0.8,
+    "belief_discipline": 0.9,
+    "expert_incrementality": 1.0,
+    "data_quality_handling": 0.85,
+    "historical_reasoning": 0.8,
+    "mechanism_explanation": 0.85,
+    "scenario_diversity": 0.9,
+    "trigger_condition": 0.9
+  },
+  "lessons": [],
+  "policy_updates": [
+    {
+      "policy": "raise_secretary_priority",
+      "trigger": "task_closure < 0.6",
+      "action": "提高 DataSecretary 和 SecretarySolver 优先级"
+    }
+  ],
+  "major_failures": [
+    "buffett: 引用证据不足（0条）",
+    "DataSecretary 任务 profitability: 数据缺失未解决",
+    "DataSecretary 任务 growth: 数据缺失未解决",
+    "DataSecretary 任务 leverage: 数据缺失未解决",
+    "DataSecretary 任务 valuation: 数据缺失未解决",
+    "DataSecretary 任务 price_position: 数据缺失未解决",
+    "DataSecretary 任务 peer_ranking: 数据缺失未解决",
+    "MarketSecretary 任务 pricing_position: 数据缺失"
+  ],
+  "major_successes": [
+    "munger: 75%证据含量化数据",
+    "howard_marks: 100%证据含量化数据",
+    "graham_deep_value: 100%证据含量化数据",
+    "lynch: 75%证据含量化数据",
+    "ashare_market_expert: 75%证据含量化数据"
+  ],
+  "core_disputes": [
+    {
+      "question": "公司的高杠杆（资产负债率70.2%）与新能源转型所需的巨额资本开支，是否构成了一个不可调和的财务困境，将长期压制其股东回报与抗风险能力？",
+      "why_it_matters": "这直接决定了公司能否在维持财务安全的前提下，成功实现能源转型并创造长期价值。"
+    },
+    {
+      "question": "公司的国有控股背景与治理结构，是保障其稳定经营和获取资源的“护城河”，还是导致其资本配置效率低下、对股东回报不够敏感的根本原因？",
+      "why_it_matters": "这决定了公司的战略执行效率和最终为股东创造回报的能力，而非仅仅维持规模或完成政策任务。"
+    },
+    {
+      "question": "公司大力发展的新能源业务，是能真正改善其业务模式、提升盈利确定性和估值的“第二增长曲线”，还是仅仅为维持规模而进行的低回报资本消耗？",
+      "why_it_matters": "这决定了公司未来的盈利驱动和估值逻辑是否会从“受煤价电价摆布的周期股”转向“拥有稳定现金流的公用事业股”。"
+    }
+  ],
+  "belief_snapshot": {
+    "buffett": {
+      "stance": "REJECT",
+      "confidence": 0.6,
+      "thesis": "",
+      "evidence_quality_score": 0.7
+    },
+    "munger": {
+      "stance": "REJECT",
+      "confidence": 0.6,
+      "thesis": "公司‘高杠杆（70.2%）+ 激励扭曲 + 强周期性’构成的失败路径过于清晰，当前PE 11.9x的‘便宜’与5.1%股息率不足以补偿资本永久性损失的潜在风险，芒格式思维要求必须避开此类结构性脆弱系统。",
+      "evidence_quality_score": 0.5499999999999999
+    },
+    "howard_marks": {
+      "stance": "REJECT",
+      "confidence": 0.6,
+      "thesis": "结合争议分析，公司的核心困境（高杠杆+周期性盈利+转型黑箱）未变；尽管PE估值（11.9x，24%分位）和股息率（5.1%）构成表面吸引力，但风险溢价不足以补偿70.2%资产负债率（年报PDF）与0.43流动比率（秘书分析）所蕴含的不可控下行风险。",
+      "evidence_quality_score": 0.5499999999999999
+    },
+    "graham_deep_value": {
+      "stance": "REJECT",
+      "confidence": 0.6,
+      "thesis": "作为Graham式的防御型投资者，公司70.2%的高负债率、0.43的危险流动比率以及PB估值（1.77x，5年分位70%）远超1.5x的安全线，共同表明其既缺乏财务安全，也缺乏‘价格显著低于内在价值’的必要安全边际，不符合‘买1元资产付0.5元’的清算价值逻辑。",
+      "evidence_quality_score": 0.5499999999999999
+    },
+    "lynch": {
+      "stance": "WATCH",
+      "confidence": 0.35,
+      "thesis": "公司商业模式清晰易懂，但其核心利润增长乏力（增速仅1.3%），高PEG（约5.19）表明市场为微弱的增长支付了不合理溢价；新能源转型是长期故事，但当前无法提供可验证的、足以驱动Tenbagger的爆发式增长动力。",
+      "evidence_quality_score": 0.5499999999999999
+    },
+    "ashare_market_expert": {
+      "stance": "BUY",
+      "confidence": 0.6,
+      "thesis": "基于A股当前‘红利防御+央企重估’双主线共振，大唐发电兼具5.10%高股息率与中特估政策标签，估值（PE 11.9x，分位24%）显著低于行业且反映悲观预期，是典型的风格与政策驱动下的配置性机会。",
+      "evidence_quality_score": 0.7
+    },
+    "industry_mechanism_expert": {
+      "stance": "BUY",
+      "confidence": 0.6,
+      "thesis": "从电力行业机制看，公司正处于火电盈利修复（煤价下行+容量电价政策支撑）与新能源转型的双重驱动窗口期，当前PE 11.9x较行业折价31%已过度反映高杠杆与转型风险，而5.1%股息率与ROE（修复至6%）提供安全边际与修复空间。",
+      "evidence_quality_score": 0.5499999999999999
+    }
+  }
+}

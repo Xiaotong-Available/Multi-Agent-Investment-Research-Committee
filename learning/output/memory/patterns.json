@@ -1,0 +1,45 @@
+[
+  {
+    "pattern_id": "merger_valuation_distortion",
+    "trigger_tags": [
+      "acquisition",
+      "并购",
+      "merger",
+      "重组"
+    ],
+    "recommended_actions": [
+      "优先做 pro forma earnings",
+      "优先算 forward PE",
+      "不要直接用 TTM PE 下结论",
+      "检查商誉占比和一次性损益"
+    ],
+    "confidence": 0.6,
+    "case_count": 1,
+    "lessons_from_cases": [
+      "辩论未产生实质影响，可能需要更强的证据注入或更尖锐的争议设定",
+      "数据口径问题影响了分析质量，未来应优先做数据校准"
+    ],
+    "created_at": "2026-05-26T13:25:31.758706"
+  },
+  {
+    "pattern_id": "financial_sector_special",
+    "trigger_tags": [
+      "financial",
+      "保险",
+      "金融",
+      "银行"
+    ],
+    "recommended_actions": [
+      "关注资本充足率和拨备覆盖率",
+      "使用 PB 而非 PE 作为主估值工具",
+      "检查表外风险和关联交易"
+    ],
+    "confidence": 0.6,
+    "case_count": 1,
+    "lessons_from_cases": [
+      "辩论未产生实质影响，可能需要更强的证据注入或更尖锐的争议设定",
+      "数据口径问题影响了分析质量，未来应优先做数据校准"
+    ],
+    "created_at": "2026-05-26T13:25:31.758706"
+  }
+]

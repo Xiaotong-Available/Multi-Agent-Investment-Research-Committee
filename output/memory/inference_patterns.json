@@ -1,0 +1,174 @@
+[
+  {
+    "pattern_id": "state_owned_dividend_repair",
+    "case_ids": [],
+    "pattern_summary": "高股息央企在盈利修复初期出现中期配置价值，但长期仍受财务结构约束",
+    "common_signals": [
+      "股息率高",
+      "估值分位低",
+      "盈利修复",
+      "高杠杆",
+      "央企属性"
+    ],
+    "key_branch_variables": [
+      "CFO修复是否持续",
+      "利息保障倍数是否恶化",
+      "红利风格偏好是否持续"
+    ],
+    "dominant_mechanism_ids": [
+      "coal_to_thermal_margin",
+      "rate_down_dividend_revalue",
+      "soe_revaluation",
+      "leverage_roe_amplifier"
+    ],
+    "historical_outcomes": [
+      "中期估值修复20-40%",
+      "长期受资本开支和高杠杆拖累"
+    ],
+    "validated": false,
+    "version": 1
+  },
+  {
+    "pattern_id": "cyclical_profit_recovery",
+    "case_ids": [],
+    "pattern_summary": "周期股在PPI上行+补库阶段盈利弹性大，但需区分持续性vs脉冲式",
+    "common_signals": [
+      "PPI上行",
+      "产能利用率回升",
+      "库存低位",
+      "毛利率扩张"
+    ],
+    "key_branch_variables": [
+      "需求是否持续",
+      "库存周期阶段",
+      "产能释放节奏"
+    ],
+    "dominant_mechanism_ids": [
+      "ppi_to_industrial_profit"
+    ],
+    "historical_outcomes": [
+      "持续性修复→估值+盈利双击",
+      "脉冲式→仅一个季度反弹后回落"
+    ],
+    "validated": false,
+    "version": 1
+  },
+  {
+    "pattern_id": "transformation_narrative_lead",
+    "case_ids": [],
+    "pattern_summary": "转型叙事先行但盈利兑现滞后的企业，短期可能享受估值溢价，但中期面临证伪风险",
+    "common_signals": [
+      "转型战略公告",
+      "资本开支大幅增加",
+      "新业务收入占比低",
+      "旧业务承压"
+    ],
+    "key_branch_variables": [
+      "新业务ROIC",
+      "转型进度兑现",
+      "旧业务现金流支撑"
+    ],
+    "dominant_mechanism_ids": [
+      "transformation_capex_fcf_mismatch"
+    ],
+    "historical_outcomes": [
+      "成功转型→长期估值重塑",
+      "失败→资产减值+估值回落"
+    ],
+    "validated": false,
+    "version": 1
+  },
+  {
+    "pattern_id": "soe_红利_low_unknown",
+    "case_ids": [
+      "sh_601991_2025-04-15"
+    ],
+    "pattern_summary": "标煤单价短期有利但持续性不确定；红利风格维持但不加速",
+    "common_signals": [
+      "央企属性",
+      "红利",
+      "周期:unknown"
+    ],
+    "key_branch_variables": [
+      "毛利率",
+      "收入增速",
+      "股息率",
+      "行业竞争格局",
+      "费用率"
+    ],
+    "dominant_mechanism_ids": [
+      "high_dividend_style_preference",
+      "capacity_price_fixed_income",
+      "coal_to_thermal_margin",
+      "soe_revaluation"
+    ],
+    "historical_outcomes": [
+      "多数专家偏空"
+    ],
+    "validated": false,
+    "version": 4
+  },
+  {
+    "pattern_id": "防守_unknown_unknown",
+    "case_ids": [
+      "sh_600519_2024-07-31"
+    ],
+    "pattern_summary": "资产负债率短期有利但持续性不确定",
+    "common_signals": [
+      "周期:unknown",
+      "防守"
+    ],
+    "key_branch_variables": [
+      "行业竞争格局",
+      "转型资本开支",
+      "收入增速",
+      "毛利率",
+      "费用率"
+    ],
+    "dominant_mechanism_ids": [
+      "leverage_roe_amplifier",
+      "soe_revaluation",
+      "transformation_capex_fcf_mismatch",
+      "ppi_to_industrial_profit"
+    ],
+    "historical_outcomes": [
+      "多数专家偏多"
+    ],
+    "validated": false,
+    "version": 2
+  },
+  {
+    "pattern_id": "unknown_unknown",
+    "case_ids": [
+      "sz_002230_2026-05-25",
+      "sz_002230_2026-05-26",
+      "sz_002594_2026-05-26"
+    ],
+    "pattern_summary": "资产负债率短期有利但持续性不确定",
+    "common_signals": [
+      "周期:unknown"
+    ],
+    "key_branch_variables": [
+      "转型资本开支",
+      "毛利率",
+      "行业竞争格局",
+      "收入增速",
+      "费用率"
+    ],
+    "dominant_mechanism_ids": [
+      "rate_down_dividend_revalue",
+      "ppi_to_industrial_profit",
+      "soe_revaluation",
+      "transformation_capex_fcf_mismatch",
+      "capacity_price_fixed_income",
+      "coal_to_thermal_margin",
+      "leverage_roe_amplifier"
+    ],
+    "historical_outcomes": [
+      "多数专家偏空",
+      "多数专家偏多"
+    ],
+    "validated": false,
+    "version": 7
+  }
+]

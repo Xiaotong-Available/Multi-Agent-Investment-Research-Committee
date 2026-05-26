@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Virtual env
+venv/
+env/
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# Logs & Cache
+*.log
+*.cache/
+.pytest_cache/
+
+# Data (large files)
+data_cache/
+*.csv
+*.pdf
+*.txt
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Sensitive
+*.key
+credentials.json

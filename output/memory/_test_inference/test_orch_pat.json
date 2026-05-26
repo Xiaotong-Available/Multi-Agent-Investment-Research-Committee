@@ -1,0 +1,112 @@
+[
+  {
+    "pattern_id": "state_owned_dividend_repair",
+    "case_ids": [],
+    "pattern_summary": "高股息央企在盈利修复初期出现中期配置价值，但长期仍受财务结构约束",
+    "common_signals": [
+      "股息率高",
+      "估值分位低",
+      "盈利修复",
+      "高杠杆",
+      "央企属性"
+    ],
+    "key_branch_variables": [
+      "CFO修复是否持续",
+      "利息保障倍数是否恶化",
+      "红利风格偏好是否持续"
+    ],
+    "dominant_mechanism_ids": [
+      "coal_to_thermal_margin",
+      "rate_down_dividend_revalue",
+      "soe_revaluation",
+      "leverage_roe_amplifier"
+    ],
+    "historical_outcomes": [
+      "中期估值修复20-40%",
+      "长期受资本开支和高杠杆拖累"
+    ],
+    "validated": false,
+    "version": 1
+  },
+  {
+    "pattern_id": "cyclical_profit_recovery",
+    "case_ids": [],
+    "pattern_summary": "周期股在PPI上行+补库阶段盈利弹性大，但需区分持续性vs脉冲式",
+    "common_signals": [
+      "PPI上行",
+      "产能利用率回升",
+      "库存低位",
+      "毛利率扩张"
+    ],
+    "key_branch_variables": [
+      "需求是否持续",
+      "库存周期阶段",
+      "产能释放节奏"
+    ],
+    "dominant_mechanism_ids": [
+      "ppi_to_industrial_profit"
+    ],
+    "historical_outcomes": [
+      "持续性修复→估值+盈利双击",
+      "脉冲式→仅一个季度反弹后回落"
+    ],
+    "validated": false,
+    "version": 1
+  },
+  {
+    "pattern_id": "transformation_narrative_lead",
+    "case_ids": [],
+    "pattern_summary": "转型叙事先行但盈利兑现滞后的企业，短期可能享受估值溢价，但中期面临证伪风险",
+    "common_signals": [
+      "转型战略公告",
+      "资本开支大幅增加",
+      "新业务收入占比低",
+      "旧业务承压"
+    ],
+    "key_branch_variables": [
+      "新业务ROIC",
+      "转型进度兑现",
+      "旧业务现金流支撑"
+    ],
+    "dominant_mechanism_ids": [
+      "transformation_capex_fcf_mismatch"
+    ],
+    "historical_outcomes": [
+      "成功转型→长期估值重塑",
+      "失败→资产减值+估值回落"
+    ],
+    "validated": false,
+    "version": 1
+  },
+  {
+    "pattern_id": "soe_红利_中特估_high_recovery",
+    "case_ids": [
+      "sh_601991_2025-04-15"
+    ],
+    "pattern_summary": "标煤单价短期有利但持续性不确定；高杠杆约束长期空间；红利风格维持但不加速",
+    "common_signals": [
+      "红利",
+      "中特估",
+      "央企属性",
+      "高杠杆",
+      "周期:recovery"
+    ],
+    "key_branch_variables": [
+      "标煤单价",
+      "上网电价",
+      "利用小时数",
+      "股息率",
+      "杠杆压力"
+    ],
+    "dominant_mechanism_ids": [
+      "coal_to_thermal_margin",
+      "capacity_price_fixed_income",
+      "rate_down_dividend_revalue"
+    ],
+    "historical_outcomes": [
+      "多数专家偏多"
+    ],
+    "validated": false,
+    "version": 1
+  }
+]

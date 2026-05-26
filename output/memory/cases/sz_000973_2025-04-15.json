@@ -1,0 +1,75 @@
+{
+  "case_id": "sz_000973_2025-04-15",
+  "timestamp": "2026-04-21T14:40:27.690392",
+  "tags": [
+    "merger",
+    "high_valuation",
+    "tech",
+    "data_quality_issue",
+    "industry:化工"
+  ],
+  "final_action": "REJECT",
+  "process_score": 0.661,
+  "dimension_scores": {
+    "evidence_quality": 0.825,
+    "task_closure": 0.1,
+    "debate_effectiveness": 0.65,
+    "belief_discipline": 0.8,
+    "expert_incrementality": 1.0,
+    "data_quality_handling": 0.85
+  },
+  "lessons": [
+    "高估值扩张案例必须优先计算 forward / pro forma PE"
+  ],
+  "policy_updates": [
+    {
+      "policy": "raise_secretary_priority",
+      "trigger": "task_closure < 0.6",
+      "action": "提高 DataSecretary 和 SecretarySolver 优先级"
+    }
+  ],
+  "major_failures": [
+    "munger: thesis 无具体数字引用",
+    "DataSecretary 任务 growth: 数据缺失未解决",
+    "DataSecretary 任务 profitability: 数据缺失未解决",
+    "DataSecretary 任务 valuation: 数据缺失未解决",
+    "MarketSecretary 任务 expectation_gap: 数据缺失"
+  ],
+  "major_successes": [
+    "buffett: 100%证据含量化数据",
+    "howard_marks: 100%证据含量化数据",
+    "任务解决率: 0/4 完全解决, 0 部分解决, 4 失败, 0 转交",
+    "虽无改票，但完成认知更新轮",
+    "平均置信度变化 13%"
+  ],
+  "core_disputes": [
+    {
+      "question": "并购后增长是否可持续？",
+      "why_it_matters": "决定估值是否合理"
+    },
+    {
+      "question": "当前高估值是透支还是前瞻？",
+      "why_it_matters": "决定买卖时机"
+    }
+  ],
+  "belief_snapshot": {
+    "buffett": {
+      "stance": "REJECT",
+      "confidence": 0.6,
+      "thesis": "ROE=0.64%极低，CFO/NP=-1.38，典型价值陷阱",
+      "evidence_quality_score": 0.5499999999999999
+    },
+    "howard_marks": {
+      "stance": "WATCH",
+      "confidence": 0.65,
+      "thesis": "并购后估值扩张+195%，盈利未跟上，但周期底部不排除反转",
+      "evidence_quality_score": 0.7
+    },
+    "munger": {
+      "stance": "REJECT",
+      "confidence": 0.6,
+      "thesis": "财务数据口径异常（ROE/leverage），叙事再好也要等数据清洗完",
+      "evidence_quality_score": 0.39999999999999997
+    }
+  }
+}

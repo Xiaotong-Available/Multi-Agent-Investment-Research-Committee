@@ -1,0 +1,109 @@
+{
+  "case_id": "sz_002230_2026-05-25",
+  "timestamp": "2026-05-25T17:12:11.267925",
+  "tags": [
+    "merger",
+    "cyclical",
+    "financial",
+    "transformation",
+    "tech",
+    "industry:I65软件和信息技术服务业（人工智能（语音/认知计算））"
+  ],
+  "final_action": "REJECT",
+  "process_score": 0.751,
+  "dimension_scores": {
+    "evidence_quality": 0.92,
+    "task_closure": 0.1,
+    "debate_effectiveness": 0.8,
+    "belief_discipline": 0.8,
+    "expert_incrementality": 1.0,
+    "data_quality_handling": 0.85,
+    "historical_reasoning": 0.65,
+    "mechanism_explanation": 0.85,
+    "scenario_diversity": 0.9,
+    "trigger_condition": 0.9
+  },
+  "lessons": [],
+  "policy_updates": [
+    {
+      "policy": "raise_secretary_priority",
+      "trigger": "task_closure < 0.6",
+      "action": "提高 DataSecretary 和 SecretarySolver 优先级"
+    }
+  ],
+  "major_failures": [
+    "DataSecretary 任务 profitability: 数据缺失未解决",
+    "DataSecretary 任务 growth: 数据缺失未解决",
+    "DataSecretary 任务 leverage: 数据缺失未解决",
+    "DataSecretary 任务 valuation: 数据缺失未解决",
+    "DataSecretary 任务 price_position: 数据缺失未解决",
+    "DataSecretary 任务 peer_ranking: 数据缺失未解决",
+    "MarketSecretary 任务 pricing_position: 数据缺失",
+    "MarketSecretary 任务 behavior_quality: 数据缺失"
+  ],
+  "major_successes": [
+    "buffett: 80%证据含量化数据",
+    "munger: 80%证据含量化数据",
+    "howard_marks: 100%证据含量化数据",
+    "graham_deep_value: 100%证据含量化数据",
+    "lynch: 80%证据含量化数据"
+  ],
+  "core_disputes": [
+    {
+      "question": "科大讯飞的星火大模型能否在未来2-3年内实现规模化、可持续的商业收入，从而覆盖高昂的研发投入并扭转自由现金流为负的局面？",
+      "why_it_matters": "这是公司当前高估值（PE 478x）的核心支撑，若商业化失败，估值将面临剧烈收缩；若成功，则可能开启新的增长曲线。"
+    },
+    {
+      "question": "科大讯飞依赖政企项目制交付的商业模式，其应收账款周转与现金流压力是短期周期性问题，还是长期结构性缺陷？",
+      "why_it_matters": "现金流持续为负（CFO/净利润-26倍）是多数专家拒绝的核心原因，若属结构性问题，公司可能面临融资枯竭风险；若为周期性问题，则盈利改善后估值可修复。"
+    },
+    {
+      "question": "科大讯飞在AI语音与认知计算领域的护城河（技术壁垒、政企客户关系、品牌）是否足以抵御互联网巨头和创业公司的竞争侵蚀？",
+      "why_it_matters": "竞争地位决定了公司能否维持定价权与市场份额，进而影响长期盈利能力和估值中枢。"
+    }
+  ],
+  "belief_snapshot": {
+    "buffett": {
+      "stance": "REJECT",
+      "confidence": 0.6,
+      "thesis": "科大讯飞当前盈利质量极差（CFO/净利润均值-45，所有者收益为负），PE 478x处于5年88%分位，市场对AI商业化过度乐观但星火大模型付费转化不明、政企回款周期长，安全边际为零；管理层持续融资稀释股东利益，不符合'好生意+好管理+好价格'的买入标准。",
+      "evidence_quality_score": 0.7
+    },
+    "munger": {
+      "stance": "REJECT",
+      "confidence": 0.6,
+      "thesis": "科大讯飞利润质量极差（CFO/净利润连续4季均值-45.24），PE 478x处于5年88%分位但2026Q1净亏1.7亿，商业模式依赖政企回款与持续融资，结构性脆弱不满足可持续现金流标准。",
+      "evidence_quality_score": 0.7
+    },
+    "howard_marks": {
+      "stance": "REJECT",
+      "confidence": 0.6,
+      "thesis": "科大讯飞当前PE 478.7x（5年88%分位）已将星火大模型极高商业化预期完全定价，但2026Q1净亏损1.70亿、CFO/净利润均值-45.24显示盈利与现金流持续恶化，政企回款慢+研发刚性支出导致自由现金流长期为负，风险溢价严重不足，下行空间远大于上行。",
+      "evidence_quality_score": 0.7
+    },
+    "graham_deep_value": {
+      "stance": "REJECT",
+      "confidence": 0.6,
+      "thesis": "科大讯飞PE 478.7x（5年88%分位）、PB 6.22x远超1.5倍，且2026Q1亏损1.7亿、流动比率1.58<2、CFO/净利润持续为负，完全不符合Graham安全边际与财务稳健标准；高估值完全依赖AI叙事，无任何可量化的清算价值或防御型投资者所需的盈利稳定记录。",
+      "evidence_quality_score": 0.7
+    },
+    "lynch": {
+      "stance": "REJECT",
+      "confidence": 0.6,
+      "thesis": "科大讯飞盈利持续亏损、现金流为负，PE 478x处于历史极端高位，星火大模型商业化路径不清晰且面临竞争，不符合GARP原则，缺乏安全边际。",
+      "evidence_quality_score": 0.7
+    },
+    "ashare_market_expert": {
+      "stance": "REJECT",
+      "confidence": 0.6,
+      "thesis": "科大讯飞当前处于A股科技成长风格退潮期，盈利亏损叠加估值极端（PE 478x），资金持续流出，缺乏短期催化，不符合当前红利防御与中特估主线，交易价值极低。",
+      "evidence_quality_score": 0.7
+    },
+    "industry_mechanism_expert": {
+      "stance": "REJECT",
+      "confidence": 0.6,
+      "thesis": "科大讯飞当前处于AI大模型投入高峰期，但2026Q1营收增速13%远低于支撑PE 478x所需的30%+增长，且现金流持续为负、竞争加剧，高估值缺乏安全边际；政企回款周期改善无证据，结构性现金流缺陷短期难解，风险收益比极差。",
+      "evidence_quality_score": 0.7
+    }
+  }
+}

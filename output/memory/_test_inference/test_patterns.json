@@ -1,0 +1,113 @@
+[
+  {
+    "pattern_id": "state_owned_dividend_repair",
+    "case_ids": [],
+    "pattern_summary": "高股息央企在盈利修复初期出现中期配置价值，但长期仍受财务结构约束",
+    "common_signals": [
+      "股息率高",
+      "估值分位低",
+      "盈利修复",
+      "高杠杆",
+      "央企属性"
+    ],
+    "key_branch_variables": [
+      "CFO修复是否持续",
+      "利息保障倍数是否恶化",
+      "红利风格偏好是否持续"
+    ],
+    "dominant_mechanism_ids": [
+      "coal_to_thermal_margin",
+      "rate_down_dividend_revalue",
+      "soe_revaluation",
+      "leverage_roe_amplifier"
+    ],
+    "historical_outcomes": [
+      "中期估值修复20-40%",
+      "长期受资本开支和高杠杆拖累"
+    ],
+    "validated": false,
+    "version": 1
+  },
+  {
+    "pattern_id": "cyclical_profit_recovery",
+    "case_ids": [],
+    "pattern_summary": "周期股在PPI上行+补库阶段盈利弹性大，但需区分持续性vs脉冲式",
+    "common_signals": [
+      "PPI上行",
+      "产能利用率回升",
+      "库存低位",
+      "毛利率扩张"
+    ],
+    "key_branch_variables": [
+      "需求是否持续",
+      "库存周期阶段",
+      "产能释放节奏"
+    ],
+    "dominant_mechanism_ids": [
+      "ppi_to_industrial_profit"
+    ],
+    "historical_outcomes": [
+      "持续性修复→估值+盈利双击",
+      "脉冲式→仅一个季度反弹后回落"
+    ],
+    "validated": false,
+    "version": 1
+  },
+  {
+    "pattern_id": "transformation_narrative_lead",
+    "case_ids": [],
+    "pattern_summary": "转型叙事先行但盈利兑现滞后的企业，短期可能享受估值溢价，但中期面临证伪风险",
+    "common_signals": [
+      "转型战略公告",
+      "资本开支大幅增加",
+      "新业务收入占比低",
+      "旧业务承压"
+    ],
+    "key_branch_variables": [
+      "新业务ROIC",
+      "转型进度兑现",
+      "旧业务现金流支撑"
+    ],
+    "dominant_mechanism_ids": [
+      "transformation_capex_fcf_mismatch"
+    ],
+    "historical_outcomes": [
+      "成功转型→长期估值重塑",
+      "失败→资产减值+估值回落"
+    ],
+    "validated": false,
+    "version": 1
+  },
+  {
+    "pattern_id": "test_pattern",
+    "case_ids": [
+      "sh_601991_2025",
+      "sh_601991_2026"
+    ],
+    "pattern_summary": "测试模式",
+    "common_signals": [
+      "信号1",
+      "信号3",
+      "信号2"
+    ],
+    "key_branch_variables": [
+      "变量2",
+      "变量1"
+    ],
+    "dominant_mechanism_ids": [],
+    "historical_outcomes": [],
+    "validated": false,
+    "version": 2,
+    "outcomes_log": [
+      {
+        "case_id": "sh_601991_2025",
+        "timestamp": "2026-04-21T14:40:27.576054",
+        "outcome": "中期修复30%",
+        "scenario_validated": "base_case",
+        "scenario_falsified": null,
+        "useful_early_signals": [],
+        "inference_failures": []
+      }
+    ]
+  }
+]

@@ -1,0 +1,256 @@
+[
+  {
+    "mechanism_id": "coal_to_thermal_margin",
+    "title": "煤价下降驱动火电盈利修复",
+    "domain": "power",
+    "description": "动力煤是火电最大成本项(60-70%)。煤价下降直接降低度电成本，推升火电毛利和CFO。",
+    "key_variables": [
+      "标煤单价",
+      "上网电价",
+      "上网电量",
+      "火电毛利率",
+      "CFO"
+    ],
+    "transmission_chain": [
+      "煤价下降",
+      "度电燃料成本下降",
+      "火电毛利改善",
+      "经营现金流改善",
+      "中期估值修复"
+    ],
+    "scope_conditions": [
+      "电价未显著下行",
+      "煤价下降具持续性（非季节性波动）"
+    ],
+    "failure_conditions": [
+      "煤价反弹",
+      "市场化电价压降超预期",
+      "利用小时数大幅下降抵消成本改善"
+    ],
+    "related_patterns": [
+      "state_owned_dividend_repair"
+    ],
+    "example_cases": []
+  },
+  {
+    "mechanism_id": "capacity_price_fixed_income",
+    "title": "容量电价提供类固定收益",
+    "domain": "power",
+    "description": "容量电价机制为火电机组提供与发电量无关的固定补偿，降低盈利波动性。",
+    "key_variables": [
+      "容量电价标准",
+      "火电装机容量",
+      "固定成本覆盖率"
+    ],
+    "transmission_chain": [
+      "容量电价政策落地",
+      "固定收入增加",
+      "盈利波动性下降",
+      "ROE稳定性提升",
+      "红利可持续性增强"
+    ],
+    "scope_conditions": [
+      "容量电价政策持续执行",
+      "火电机组未大规模退役"
+    ],
+    "failure_conditions": [
+      "容量电价政策取消或大幅降低",
+      "新能源替代加速导致火电容量过剩"
+    ],
+    "related_patterns": [],
+    "example_cases": []
+  },
+  {
+    "mechanism_id": "ppi_to_industrial_profit",
+    "title": "PPI传导至工业利润",
+    "domain": "general",
+    "description": "PPI上行阶段，上游/中游企业量价齐升，利润弹性显著。PPI下行阶段利润承压。",
+    "key_variables": [
+      "PPI同比",
+      "工业增加值",
+      "产能利用率",
+      "库存周期"
+    ],
+    "transmission_chain": [
+      "PPI上行",
+      "出厂价提升快于成本",
+      "毛利率扩张",
+      "工业利润增长",
+      "周期股估值修复"
+    ],
+    "scope_conditions": [
+      "需求侧支撑（非纯供给收缩驱动）",
+      "库存处于补库阶段"
+    ],
+    "failure_conditions": [
+      "下游需求坍缩",
+      "库存转入去库",
+      "政策限产导致量缩"
+    ],
+    "related_patterns": [],
+    "example_cases": []
+  },
+  {
+    "mechanism_id": "rate_down_dividend_revalue",
+    "title": "利率下行驱动红利资产重估",
+    "domain": "general",
+    "description": "无风险利率下降时，高股息资产的相对收益优势凸显，吸引配置资金流入。",
+    "key_variables": [
+      "10年国债收益率",
+      "股息率",
+      "ERP",
+      "险资/理财配置比例"
+    ],
+    "transmission_chain": [
+      "无风险利率下行",
+      "股息率利差扩大",
+      "配置资金流入红利资产",
+      "红利股估值抬升",
+      "PB/PE修复"
+    ],
+    "scope_conditions": [
+      "利率下行趋势持续",
+      "企业分红政策稳定",
+      "市场风险偏好未大幅提升"
+    ],
+    "failure_conditions": [
+      "利率反转上行",
+      "企业削减分红",
+      "市场风格切换至成长/题材"
+    ],
+    "related_patterns": [
+      "state_owned_dividend_repair"
+    ],
+    "example_cases": []
+  },
+  {
+    "mechanism_id": "leverage_roe_amplifier",
+    "title": "杠杆放大ROE与风险的双刃剑",
+    "domain": "general",
+    "description": "高杠杆在盈利修复期放大ROE，但在下行期放大亏损和流动性风险。",
+    "key_variables": [
+      "资产负债率",
+      "有息负债率",
+      "利息保障倍数",
+      "ROE",
+      "ROIC"
+    ],
+    "transmission_chain": [
+      "盈利改善",
+      "杠杆放大ROE",
+      "表观回报率吸引",
+      "但利息负担侵蚀真实回报",
+      "ROIC<WACC时杠杆毁灭价值"
+    ],
+    "scope_conditions": [
+      "盈利处于上行期",
+      "ROIC > 融资成本"
+    ],
+    "failure_conditions": [
+      "盈利下行",
+      "利息保障倍数低于1.5x",
+      "再融资困难"
+    ],
+    "related_patterns": [],
+    "example_cases": []
+  },
+  {
+    "mechanism_id": "soe_revaluation",
+    "title": "央企估值重估机制",
+    "domain": "general",
+    "description": "中特估政策驱动央国企估值修复，核心逻辑是提升分红+改善治理+资产注入。",
+    "key_variables": [
+      "PB",
+      "分红率",
+      "ROE",
+      "国资委考核指标",
+      "央企市值管理政策"
+    ],
+    "transmission_chain": [
+      "中特估政策出台",
+      "央企提升分红率",
+      "市值管理考核加强",
+      "估值折价收窄",
+      "PB向1x修复"
+    ],
+    "scope_conditions": [
+      "政策持续推动",
+      "央企有提分红空间",
+      "市场认可央企治理改善"
+    ],
+    "failure_conditions": [
+      "政策转向",
+      "央企盈利恶化无力提分红",
+      "市场风格完全转向成长"
+    ],
+    "related_patterns": [
+      "state_owned_dividend_repair"
+    ],
+    "example_cases": []
+  },
+  {
+    "mechanism_id": "transformation_capex_fcf_mismatch",
+    "title": "转型资本开支与FCF/回报错配",
+    "domain": "general",
+    "description": "企业大规模转型投资（如传统能源→新能源）短期内大幅消耗FCF，降低当期回报，但可能带来长期增长。",
+    "key_variables": [
+      "资本开支/折旧",
+      "FCF",
+      "ROIC(新业务)",
+      "在建工程/总资产",
+      "新业务收入占比"
+    ],
+    "transmission_chain": [
+      "转型战略确立",
+      "资本开支大幅增加",
+      "FCF转负或大幅下降",
+      "短期ROIC被拉低",
+      "新业务若成功→长期ROIC回升; 若失败→资产减值"
+    ],
+    "scope_conditions": [
+      "转型方向具备行业逻辑",
+      "融资能力支撑资本开支",
+      "管理层有转型执行力"
+    ],
+    "failure_conditions": [
+      "新业务ROIC持续低于资本成本",
+      "融资环境恶化",
+      "技术路线选择错误"
+    ],
+    "related_patterns": [],
+    "example_cases": []
+  },
+  {
+    "mechanism_id": "high_dividend_style_preference",
+    "title": "高股息A股风格偏好机制",
+    "domain": "ashare",
+    "description": "A股市场震荡/下行期，高股息低波动股票成为机构避风港，资金抱团推动估值溢价。",
+    "key_variables": [
+      "股息率",
+      "波动率",
+      "公募持仓集中度",
+      "市场波动率(VIX)",
+      "风格轮动指标"
+    ],
+    "transmission_chain": [
+      "市场波动上升",
+      "风险偏好下降",
+      "资金流向高股息低波动",
+      "红利指数跑赢",
+      "但风格切换时抱团瓦解→回调"
+    ],
+    "scope_conditions": [
+      "市场处于震荡或下行",
+      "无强主线题材分流资金"
+    ],
+    "failure_conditions": [
+      "市场转入趋势性上涨",
+      "强题材出现（如AI/新能源）",
+      "利率上行削弱股息吸引力"
+    ],
+    "related_patterns": [
+      "state_owned_dividend_repair"
+    ],
+    "example_cases": []
+  }
+]

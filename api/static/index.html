@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI投研委员会 - 专家辩论决策系统</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #fef9e7 0%, #fdf3d8 100%);
+            color: #1e293b;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        .container { max-width: 1400px; margin: 0 auto; padding: 20px 24px; }
+
+        /* Header */
+        .header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 16px 0; margin-bottom: 24px;
+            background: white;
+            border-radius: 16px;
+            padding: 20px 28px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+        .header h1 {
+            font-size: 24px; font-weight: 700;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .header .subtitle {
+            font-size: 13px; color: #64748b; margin-top: 2px;
+        }
+        .header .status { 
+            display: flex; align-items: center; gap: 8px; 
+            font-size: 13px; color: #10b981;
+            background: #d1fae5; padding: 8px 16px; border-radius: 20px;
+        }
+        .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+        /* Search Section */
+        .search-section {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+        .search-box { display: flex; gap: 12px; max-width: 680px; position: relative; }
+        .search-box input {
+            flex: 1; 
+            padding: 14px 20px; 
+            border: 2px solid #e2e8f0;
+            border-radius: 12px; 
+            background: #f8fafc;
+            color: #1e293b;
+            font-size: 15px; 
+            outline: none; 
+            transition: all .2s;
+        }
+        .search-box input:focus { 
+            border-color: #3b82f6; 
+            background: white;
+            box-shadow: 0 0 0 4px rgba(59,130,246,0.1);
+        }
+        .search-box input::placeholder { color: #94a3b8; }
+        
+        /* Search Dropdown */
+        .search-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 140px;
+            margin-top: 8px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+            z-index: 1000;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+        }
+        .search-dropdown-item {
+            padding: 12px 16px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #f1f5f9;
+            transition: background 0.15s;
+        }
+        .search-dropdown-item:hover { background: #f1f5f9; }
+        .search-dropdown-item:last-child { border-bottom: none; }
+        .search-dropdown-name { font-size: 14px; color: #1e293b; font-weight: 500; }
+        .search-dropdown-code { font-size: 12px; color: #64748b; font-family: monospace; }
+        .search-dropdown-hint { padding: 10px 16px; font-size: 12px; color: #94a3b8; text-align: center; background: #f8fafc; }
+        .new-stock-item { background: #ecfdf5; border-left: 3px solid #10b981; }
+        .new-stock-item:hover { background: #d1fae5; }
+        
+        .btn { 
+            padding: 14px 24px; 
+            border: none; 
+            border-radius: 12px; 
+            font-size: 14px; 
+            font-weight: 600;
+            cursor: pointer; 
+            transition: all .2s;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(59,130,246,0.4); }
+        .btn-success {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+        }
+        .btn-success:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(16,185,129,0.4); }
+        
+        .stock-tags { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+        .stock-tag {
+            padding: 6px 14px; 
+            background: #f1f5f9; 
+            border-radius: 20px;
+            font-size: 13px; 
+            cursor: pointer; 
+            transition: all .2s;
+            display: flex; align-items: center; gap: 8px;
+            border: 1px solid #e2e8f0;
+        }
+        .stock-tag:hover { 
+            background: #3b82f6; 
+            color: white;
+            border-color: #3b82f6;
+            transform: translateY(-1px);
+        }
+        .stock-tag .tag-action {
+            font-size: 11px; padding: 2px 8px; border-radius: 10px; font-weight: 600;
+        }
+        .tag-action.BUY { background: rgba(16,185,129,0.15); color: #059669; }
+        .tag-action.HOLD { background: rgba(245,158,11,0.15); color: #d97706; }
+        .tag-action.REJECT { background: rgba(239,68,68,0.15); color: #dc2626; }
+        .tag-action.SETUP { background: rgba(59,130,246,0.15); color: #2563eb; }
+        .tag-action.WATCH { background: rgba(139,92,246,0.15); color: #7c3aed; }
+
+        /* Layout */
+        .main-content { display: grid; grid-template-columns: 1fr 340px; gap: 20px; }
+
+        /* Card */
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+        .card-title { font-size: 16px; font-weight: 600; margin-bottom: 16px; color: #1e293b; display: flex; align-items: center; gap: 8px; }
+
+        /* Decision Banner */
+        .decision-banner {
+            display: grid; grid-template-columns: auto 1fr 1fr 1fr; gap: 24px;
+            align-items: center; padding: 28px; border-radius: 16px; margin-bottom: 16px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+        }
+        .decision-banner.BUY { background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 2px solid #10b981; }
+        .decision-banner.HOLD { background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 2px solid #f59e0b; }
+        .decision-banner.REJECT { background: linear-gradient(135deg, #fef2f2, #fee2e2); border: 2px solid #ef4444; }
+        .decision-banner.SETUP { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 2px solid #3b82f6; }
+        .decision-banner.WATCH { background: linear-gradient(135deg, #f5f3ff, #ede9fe); border: 2px solid #8b5cf6; }
+
+        .action-badge {
+            font-size: 32px; font-weight: 800; padding: 12px 28px; border-radius: 12px; text-align: center;
+        }
+        .action-badge.BUY { color: #059669; background: rgba(16,185,129,0.15); }
+        .action-badge.HOLD { color: #d97706; background: rgba(245,158,11,0.15); }
+        .action-badge.REJECT { color: #dc2626; background: rgba(239,68,68,0.15); }
+        .action-badge.SETUP { color: #2563eb; background: rgba(59,130,246,0.15); }
+        .action-badge.WATCH { color: #7c3aed; background: rgba(139,92,246,0.15); }
+
+        .metric-item { text-align: center; }
+        .metric-value { font-size: 26px; font-weight: 700; color: #1e293b; }
+        .metric-label { font-size: 13px; color: #64748b; margin-top: 4px; }
+
+        /* Evidence */
+        .evidence-list { list-style: none; }
+        .evidence-list li {
+            padding: 12px 16px; margin-bottom: 8px; border-radius: 10px;
+            background: #f8fafc; border-left: 4px solid #3b82f6;
+            font-size: 14px; line-height: 1.6;
+            color: #334155;
+        }
+
+        /* Failure Path */
+        .failure-path {
+            padding: 14px 18px; border-radius: 10px; margin-bottom: 12px;
+            background: #fef2f2; border-left: 4px solid #ef4444;
+            font-size: 14px; line-height: 1.6; color: #991b1b;
+        }
+
+        /* Watch Conditions */
+        .watch-list { list-style: none; }
+        .watch-list li {
+            padding: 8px 14px; margin-bottom: 6px; border-radius: 8px;
+            background: #f5f3ff; font-size: 13px; color: #5b21b6;
+        }
+
+        /* Rejection Factors */
+        .rejection-list { list-style: none; }
+        .rejection-list li {
+            padding: 8px 14px; margin-bottom: 6px; border-radius: 8px;
+            background: #fef2f2; font-size: 13px; color: #991b1b;
+        }
+
+        /* Voting Chart */
+        .chart-wrap { height: 200px; }
+
+        /* Expert Cards */
+        .expert-list { display: flex; flex-direction: column; gap: 12px; }
+        .expert-card {
+            background: #f8fafc; border-radius: 12px; padding: 16px;
+            border: 1px solid #e2e8f0; border-left: 4px solid; transition: all .2s;
+        }
+        .expert-card:hover { 
+            background: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transform: translateX(4px);
+        }
+        .expert-card.BUY { border-left-color: #10b981; }
+        .expert-card.HOLD { border-left-color: #f59e0b; }
+        .expert-card.REJECT { border-left-color: #ef4444; }
+        .expert-card.SETUP { border-left-color: #3b82f6; }
+        .expert-card.WATCH { border-left-color: #8b5cf6; }
+        .expert-card.minority { background: #fef2f2; }
+
+        .expert-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .expert-info { display: flex; align-items: center; gap: 10px; }
+        .expert-avatar { font-size: 24px; }
+        .expert-name { font-weight: 600; font-size: 14px; color: #1e293b; }
+        .expert-style { font-size: 12px; color: #64748b; background: #e2e8f0; padding: 3px 10px; border-radius: 6px; }
+        .expert-badge {
+            padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 700;
+        }
+        .expert-badge.BUY { background: #d1fae5; color: #059669; }
+        .expert-badge.HOLD { background: #fef3c7; color: #d97706; }
+        .expert-badge.REJECT { background: #fee2e2; color: #dc2626; }
+        .expert-badge.SETUP { background: #dbeafe; color: #2563eb; }
+        .expert-badge.WATCH { background: #ede9fe; color: #7c3aed; }
+
+        .expert-thesis { font-size: 13px; color: #475569; line-height: 1.6; margin-bottom: 8px; }
+        .expert-evidence { font-size: 12px; color: #94a3b8; }
+        .conf-bar { height: 6px; background: #e2e8f0; border-radius: 3px; margin-bottom: 10px; overflow: hidden; }
+        .conf-fill { height: 100%; border-radius: 3px; transition: width .4s; }
+        .conf-fill.BUY { background: #10b981; }
+        .conf-fill.HOLD { background: #f59e0b; }
+        .conf-fill.REJECT { background: #ef4444; }
+        .conf-fill.SETUP { background: #3b82f6; }
+        .conf-fill.WATCH { background: #8b5cf6; }
+
+        /* Sidebar */
+        .sidebar { display: flex; flex-direction: column; gap: 16px; }
+
+        /* Trading Signal */
+        .trade-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #f1f5f9; }
+        .trade-row:last-child { border-bottom: none; }
+        .trade-label { color: #64748b; font-size: 14px; }
+        .trade-value { font-weight: 600; color: #3b82f6; font-size: 14px; }
+        .trade-skip { color: #64748b; font-size: 14px; padding: 16px; background: #f8fafc; border-radius: 10px; text-align: center; }
+
+        /* Filter */
+        .filter-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #f1f5f9; }
+        .filter-item:last-child { border-bottom: none; }
+        .filter-label { font-size: 14px; color: #475569; }
+        .filter-input {
+            width: 80px; padding: 6px 10px; background: #f8fafc;
+            border: 1px solid #e2e8f0; border-radius: 8px;
+            color: #1e293b; font-size: 14px; text-align: right;
+        }
+        .toggle {
+            width: 44px; height: 24px; background: #e2e8f0;
+            border-radius: 12px; cursor: pointer; position: relative; transition: background .2s;
+        }
+        .toggle.on { background: linear-gradient(90deg, #3b82f6, #2563eb); }
+        .toggle::after {
+            content: ''; position: absolute; width: 20px; height: 20px;
+            background: white; border-radius: 50%; top: 2px; left: 2px; transition: transform .2s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .toggle.on::after { transform: translateX(20px); }
+
+        /* Loading */
+        .loading-wrap { 
+            display: none; 
+            min-height: 200px; 
+            justify-content: center; 
+            align-items: center; 
+            flex-direction: column; 
+            color: #64748b;
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+        }
+        .spinner { 
+            width: 44px; height: 44px; 
+            border: 4px solid #e2e8f0; 
+            border-top-color: #3b82f6; 
+            border-radius: 50%; 
+            animation: spin .8s linear infinite; 
+            margin-bottom: 16px; 
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Empty */
+        .empty { 
+            text-align: center; 
+            padding: 80px 40px; 
+            color: #64748b;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+        .empty-icon { font-size: 64px; margin-bottom: 16px; }
+        .empty-title { font-size: 18px; font-weight: 600; color: #475569; margin-bottom: 8px; }
+        .empty-desc { font-size: 14px; color: #94a3b8; }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-content { grid-template-columns: 1fr; }
+            .decision-banner { grid-template-columns: 1fr 1fr; }
+        }
+
+        /* Debate Section */
+        .debate-toggle { 
+            cursor: pointer; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            user-select: none;
+            padding: 12px 16px;
+            background: #f8fafc;
+            border-radius: 10px;
+            transition: all .2s;
+        }
+        .debate-toggle:hover { 
+            background: #3b82f6; 
+            color: white;
+        }
+        .toggle-arrow { 
+            font-size: 12px; 
+            transition: transform .2s;
+            width: 28px; height: 28px;
+            background: #e2e8f0;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .toggle-arrow.open { transform: rotate(90deg); background: white; color: #3b82f6; }
+        .debate-content { margin-top: 16px; }
+        .debate-tabs { 
+            display: flex; 
+            gap: 4px; 
+            margin-bottom: 16px; 
+            background: #f1f5f9; 
+            border-radius: 10px; 
+            padding: 4px;
+        }
+        .debate-tab { 
+            flex: 1; 
+            padding: 10px 16px; 
+            border: none; 
+            border-radius: 8px; 
+            background: transparent; 
+            color: #64748b; 
+            font-size: 14px; 
+            font-weight: 500; 
+            cursor: pointer; 
+            transition: all .2s; 
+        }
+        .debate-tab.active { 
+            background: white; 
+            color: #3b82f6;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .debate-tab:hover:not(.active) { color: #1e293b; }
+        .debate-panel { min-height: 100px; }
+
+        /* Thinking Chain Cards */
+        .thinking-card { 
+            background: #f8fafc; 
+            border: 1px solid #e2e8f0; 
+            border-radius: 12px; 
+            margin-bottom: 12px; 
+            overflow: hidden;
+            transition: all .2s;
+        }
+        .thinking-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .thinking-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 16px 20px; 
+            cursor: pointer; 
+            transition: background .15s; 
+        }
+        .thinking-header:hover { background: #f1f5f9; }
+        .thinking-header-left { display: flex; align-items: center; gap: 12px; }
+        .thinking-avatar { font-size: 24px; }
+        .thinking-name { font-weight: 600; font-size: 15px; color: #1e293b; }
+        .thinking-style { font-size: 12px; color: #64748b; background: #e2e8f0; padding: 4px 10px; border-radius: 6px; }
+        .thinking-header-right { display: flex; align-items: center; gap: 12px; }
+        .thinking-decision { font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 6px; }
+        .thinking-decision.BUY { background: #d1fae5; color: #059669; }
+        .thinking-decision.HOLD { background: #fef3c7; color: #d97706; }
+        .thinking-decision.REJECT { background: #fee2e2; color: #dc2626; }
+        .thinking-decision.WATCH { background: #ede9fe; color: #7c3aed; }
+        .thinking-decision.SETUP { background: #dbeafe; color: #2563eb; }
+        .thinking-expand { font-size: 12px; color: #94a3b8; transition: transform .2s; }
+        .thinking-expand.open { transform: rotate(180deg); }
+        .thinking-body { display: none; padding: 0 20px 20px; }
+        .thinking-body.open { display: block; }
+        .thinking-thesis { 
+            font-size: 14px; 
+            color: #334155; 
+            margin-bottom: 12px; 
+            padding: 14px; 
+            background: white;
+            border-radius: 8px; 
+            border-left: 4px solid #3b82f6; 
+        }
+        .thinking-reasoning { 
+            font-size: 13px; 
+            color: #475569; 
+            line-height: 1.8; 
+            white-space: pre-wrap; 
+            max-height: 400px; 
+            overflow-y: auto; 
+            padding: 16px; 
+            background: #1e293b; 
+            color: #e2e8f0;
+            border-radius: 8px;
+        }
+        .thinking-reasoning::-webkit-scrollbar { width: 6px; }
+        .thinking-reasoning::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
+
+        /* Debate Round Cards */
+        .round-card { 
+            background: #f8fafc; 
+            border: 1px solid #e2e8f0; 
+            border-radius: 12px; 
+            margin-bottom: 16px; 
+            overflow: hidden; 
+        }
+        .round-header { 
+            padding: 14px 20px; 
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+        }
+        .round-title { font-weight: 600; font-size: 15px; }
+        .round-votes { font-size: 12px; opacity: 0.9; }
+        .round-responses { padding: 16px 20px; }
+        .round-response { padding: 12px 0; border-bottom: 1px solid #e2e8f0; }
+        .round-response:last-child { border-bottom: none; }
+        .round-response-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .round-response-left { display: flex; align-items: center; gap: 10px; }
+        .round-response-avatar { font-size: 18px; }
+        .round-response-name { font-weight: 600; font-size: 14px; color: #1e293b; }
+        .round-response-reasoning { 
+            font-size: 13px; 
+            color: #475569; 
+            line-height: 1.7; 
+            white-space: pre-wrap; 
+            max-height: 200px; 
+            overflow-y: auto; 
+            padding: 12px 14px; 
+            background: #1e293b; 
+            color: #e2e8f0;
+            border-radius: 8px; 
+            cursor: pointer; 
+        }
+        .round-response-reasoning.collapsed { max-height: 60px; overflow: hidden; position: relative; }
+        .round-response-reasoning.collapsed::after { 
+            content: ''; 
+            position: absolute; 
+            bottom: 0; left: 0; right: 0; 
+            height: 30px; 
+            background: linear-gradient(transparent, rgba(30,41,59,0.9)); 
+        }
+
+        /* Position Changes */
+        .change-timeline { position: relative; padding-left: 28px; }
+        .change-timeline::before { 
+            content: ''; 
+            position: absolute; 
+            left: 10px; top: 0; bottom: 0; 
+            width: 3px; 
+            background: linear-gradient(to bottom, #3b82f6, #8b5cf6); 
+            border-radius: 2px;
+        }
+        .change-item { 
+            position: relative; 
+            margin-bottom: 16px; 
+            padding: 16px 20px; 
+            background: #f8fafc; 
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+        }
+        .change-item::before { 
+            content: ''; 
+            position: absolute; 
+            left: -22px; top: 18px; 
+            width: 12px; height: 12px; 
+            border-radius: 50%; 
+            background: #3b82f6; 
+            border: 3px solid white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .change-expert { font-weight: 600; font-size: 15px; margin-bottom: 8px; color: #1e293b; }
+        .change-flow { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+        .change-from { padding: 4px 14px; border-radius: 6px; font-weight: 600; font-size: 13px; }
+        .change-from.BUY { background: #d1fae5; color: #059669; }
+        .change-from.HOLD { background: #fef3c7; color: #d97706; }
+        .change-from.REJECT { background: #fee2e2; color: #dc2626; }
+        .change-from.WATCH { background: #ede9fe; color: #7c3aed; }
+        .change-from.SETUP { background: #dbeafe; color: #2563eb; }
+        .change-arrow { color: #94a3b8; font-size: 18px; }
+        .change-to { padding: 4px 14px; border-radius: 6px; font-weight: 600; font-size: 13px; }
+        .change-to.BUY { background: #d1fae5; color: #059669; }
+        .change-to.HOLD { background: #fef3c7; color: #d97706; }
+        .change-to.REJECT { background: #fee2e2; color: #dc2626; }
+        .change-to.WATCH { background: #ede9fe; color: #7c3aed; }
+        .change-to.SETUP { background: #dbeafe; color: #2563eb; }
+        .no-data { 
+            text-align: center; 
+            color: #94a3b8; 
+            padding: 40px 20px; 
+            font-size: 14px;
+            background: #f8fafc;
+            border-radius: 12px;
+        }
+
+        /* Analysis Progress */
+        .analysis-progress {
+            background: white;
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 2px solid #3b82f6;
+        }
+        .progress-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 20px;
+        }
+        .progress-title { 
+            font-size: 18px; 
+            font-weight: 600; 
+            color: #1e293b;
+        }
+        .progress-close { 
+            background: #f1f5f9; 
+            border: none; 
+            color: #64748b; 
+            cursor: pointer; 
+            font-size: 18px;
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            transition: all .2s;
+        }
+        .progress-close:hover { 
+            background: #fee2e2; 
+            color: #ef4444;
+        }
+        .progress-bar-wrap { 
+            background: #e2e8f0; 
+            border-radius: 10px; 
+            height: 14px; 
+            overflow: hidden; 
+            margin-bottom: 16px;
+        }
+        .progress-bar-fill { 
+            height: 100%; 
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6); 
+            border-radius: 10px; 
+            transition: width .3s ease;
+        }
+        .progress-steps { 
+            display: flex; 
+            justify-content: space-between; 
+            margin-bottom: 20px;
+        }
+        .progress-step { text-align: center; flex: 1; }
+        .progress-step-icon { 
+            width: 44px; height: 44px; 
+            border-radius: 50%; 
+            background: #f1f5f9;
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            margin: 0 auto 10px; 
+            font-size: 18px;
+            border: 2px solid #e2e8f0;
+            transition: all .3s;
+        }
+        .progress-step-icon.active { 
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            border-color: #3b82f6;
+            color: white;
+            transform: scale(1.1);
+        }
+        .progress-step-icon.done { 
+            background: #d1fae5; 
+            border-color: #10b981;
+            color: #059669;
+        }
+        .progress-step-label { 
+            font-size: 13px; 
+            color: #64748b;
+            font-weight: 500;
+        }
+        .progress-step-label.active { 
+            color: #3b82f6;
+            font-weight: 600;
+        }
+        .progress-message { 
+            font-size: 15px; 
+            color: #334155; 
+            text-align: center; 
+            padding: 14px;
+            background: #f8fafc;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+        .progress-log { 
+            max-height: 220px; 
+            overflow-y: auto; 
+            margin-top: 16px; 
+            padding: 16px; 
+            background: #1e293b; 
+            border-radius: 10px;
+            font-family: 'SF Mono', Monaco, monospace; 
+            font-size: 13px;
+        }
+        .progress-log-entry { 
+            padding: 6px 0; 
+            border-bottom: 1px solid rgba(255,255,255,0.05); 
+            color: #94a3b8;
+            display: flex;
+            gap: 10px;
+        }
+        .progress-log-entry:last-child { border-bottom: none; }
+        .progress-log-entry .time { color: #64748b; }
+        .progress-log-entry.success { color: #10b981; }
+        .progress-log-entry.error { color: #ef4444; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div>
+            <h1>🤖 AI投研委员会</h1>
+            <div class="subtitle">多专家辩论决策系统 · 实时股票分析</div>
+        </div>
+        <div class="status"><span class="status-dot"></span><span>系统运行中</span></div>
+    </div>
+
+    <div class="search-section">
+        <div class="search-box" style="position: relative;">
+            <input type="text" id="stockInput" placeholder="输入股票代码/名称，如 600519、茅台、科大讯飞" autocomplete="off" />
+            <div id="searchDropdown" class="search-dropdown" style="display:none;"></div>
+            <button id="searchBtn" class="btn btn-primary">📊 查看报告</button>
+            <button id="analyzeBtn" class="btn btn-success">🚀 实时分析</button>
+        </div>
+        <div class="stock-tags" id="stockTags"></div>
+    </div>
+
+    <!-- Analysis Progress Panel -->
+    <div class="analysis-progress" id="analysisProgress" style="display:none;">
+        <div class="progress-header">
+            <span class="progress-title">🔬 实时分析进度: <span id="progressStock"></span></span>
+            <button class="progress-close" onclick="cancelAnalysis()">✕</button>
+        </div>
+        <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" id="progressBar" style="width: 0%;"></div>
+        </div>
+        <div class="progress-steps">
+            <div class="progress-step" id="step1">
+                <div class="progress-step-icon">📊</div>
+                <div class="progress-step-label">数据准备</div>
+            </div>
+            <div class="progress-step" id="step2">
+                <div class="progress-step-icon">📋</div>
+                <div class="progress-step-label">证据包</div>
+            </div>
+            <div class="progress-step" id="step3">
+                <div class="progress-step-icon">🤖</div>
+                <div class="progress-step-label">专家分析</div>
+            </div>
+            <div class="progress-step" id="step4">
+                <div class="progress-step-icon">⚔️</div>
+                <div class="progress-step-label">辩论</div>
+            </div>
+            <div class="progress-step" id="step5">
+                <div class="progress-step-icon">📝</div>
+                <div class="progress-step-label">报告</div>
+            </div>
+        </div>
+        <div class="progress-message" id="progressMessage">准备开始...</div>
+        <div class="progress-log" id="progressLog"></div>
+    </div>
+
+    <div class="main-content">
+        <div class="main-panel">
+            <!-- Empty -->
+            <div class="empty" id="emptyState">
+                <div class="empty-icon">📈</div>
+                <div class="empty-title">选择一只股票开始分析</div>
+                <div class="empty-desc">输入股票代码或名称，点击"实时分析"体验AI专家委员会辩论</div>
+            </div>
+
+            <!-- Loading -->
+            <div class="loading-wrap" id="loadingOverlay">
+                <div class="spinner"></div>
+                <div id="loadingText" style="font-size:16px;font-weight:500;">正在分析...</div>
+            </div>
+
+            <!-- Result -->
+            <div id="resultArea" style="display:none;">
+                <!-- Decision Banner -->
+                <div class="decision-banner" id="decisionBanner">
+                    <div class="action-badge" id="actionBadge">HOLD</div>
+                    <div class="metric-item">
+                        <div class="metric-value" id="metricConf">0%</div>
+                        <div class="metric-label">置信度</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-value" id="metricScore">0</div>
+                        <div class="metric-label">综合评分</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-value" id="metricVotes">-</div>
+                        <div class="metric-label">投票分布</div>
+                    </div>
+                </div>
+
+                <!-- Evidence + Failure -->
+                <div class="card">
+                    <div class="card-title">📌 三条主证据</div>
+                    <ul class="evidence-list" id="evidenceList"></ul>
+                    <div class="card-title" style="margin-top:20px;">⚠️ 核心失败路径</div>
+                    <div class="failure-path" id="failurePath">-</div>
+                    <div id="watchSection" style="display:none;">
+                        <div class="card-title" style="margin-top:16px;">🎯 进阶触发条件</div>
+                        <ul class="watch-list" id="watchList"></ul>
+                    </div>
+                    <div id="rejectionSection" style="display:none;">
+                        <div class="card-title" style="margin-top:16px;">🚫 主拒绝因子</div>
+                        <ul class="rejection-list" id="rejectionList"></ul>
+                    </div>
+                </div>
+
+                <!-- Voting Chart -->
+                <div class="card">
+                    <div class="card-title">📊 投票分布</div>
+                    <div class="chart-wrap"><canvas id="votingChart"></canvas></div>
+                </div>
+
+                <!-- Expert Opinions -->
+                <div class="card">
+                    <div class="card-title">👥 专家观点 <span id="expertCount" style="font-weight:400;color:#64748b;font-size:13px;"></span><span style="font-size:11px;color:#94a3b8;margin-left:6px;">(辩论后最终)</span></div>
+                    <div class="expert-list" id="expertList"></div>
+                </div>
+
+                <!-- Debate Detail Section -->
+                <div class="card debate-section" id="debateSection" style="display:none;">
+                    <div class="card-title debate-toggle" id="debateToggle" onclick="toggleDebate()">
+                        <span>⚔️ 辩论详情 - 点击展开</span>
+                        <span class="toggle-arrow" id="debateArrow">▶</span>
+                    </div>
+                    <div class="debate-content" id="debateContent" style="display:none;">
+                        <!-- Tab switcher -->
+                        <div class="debate-tabs">
+                            <button class="debate-tab active" data-tab="thinking" onclick="switchDebateTab('thinking')">🧠 思维链<span style="font-size:11px;color:#94a3b8;margin-left:4px;">(初始分析)</span></button>
+                            <button class="debate-tab" data-tab="rounds" onclick="switchDebateTab('rounds')">⚔️ 辩论过程</button>
+                            <button class="debate-tab" data-tab="changes" onclick="switchDebateTab('changes')">🔄 立场变化</button>
+                        </div>
+
+                        <!-- Thinking Chain Tab -->
+                        <div class="debate-panel" id="panelThinking"></div>
+
+                        <!-- Debate Rounds Tab -->
+                        <div class="debate-panel" id="panelRounds" style="display:none;"></div>
+
+                        <!-- Position Changes Tab -->
+                        <div class="debate-panel" id="panelChanges" style="display:none;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar">
+            <!-- Trading Signal -->
+            <div class="card" id="tradeCard" style="display:none;">
+                <div class="card-title">📈 交易信号</div>
+                <div id="tradeContent"></div>
+            </div>
+
+            <!-- Filter -->
+            <div class="card">
+                <div class="card-title">⚙️ 过滤设置</div>
+                <div class="filter-item">
+                    <span class="filter-label">置信度阈值</span>
+                    <input type="number" class="filter-input" id="filterConf" min="0" max="1" step="0.1" value="0.3" />
+                </div>
+                <div class="filter-item">
+                    <span class="filter-label">高亮冲突观点</span>
+                    <div class="toggle on" id="filterConflict"></div>
+                </div>
+                <div class="filter-item">
+                    <span class="filter-label">最多展示专家</span>
+                    <input type="number" class="filter-input" id="filterMaxExperts" min="1" max="12" value="10" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let chart = null;
+let lastCode = '';
+let analysisEventSource = null;
+let currentAnalysisStock = '';
+let currentProgress = 0;
+let currentStep = '';
+
+document.addEventListener('DOMContentLoaded', () => {
+    loadStocks();
+    document.getElementById('searchBtn').addEventListener('click', doSearch);
+    document.getElementById('stockInput').addEventListener('keypress', e => { if (e.key === 'Enter') doSearch(); });
+    document.getElementById('analyzeBtn').addEventListener('click', startLiveAnalysis);
+    document.getElementById('filterConf').addEventListener('change', updateFilter);
+    document.getElementById('filterMaxExperts').addEventListener('change', updateFilter);
+    document.getElementById('filterConflict').addEventListener('click', e => { e.target.classList.toggle('on'); updateFilter(); });
+});
+
+async function loadStocks() {
+    try {
+        const res = await fetch('/api/stocks');
+        const data = await res.json();
+        const el = document.getElementById('stockTags');
+        el.innerHTML = data.stocks.map(s => {
+            const action = s.actions[0] || '';
+            return `<span class="stock-tag" onclick="pickStock('${s.code}')">
+                ${s.name || s.code}
+                <span class="tag-action ${action}">${action}</span>
+            </span>`;
+        }).join('');
+    } catch(e) { console.error(e); }
+}
+
+function pickStock(code) {
+    document.getElementById('stockInput').value = code;
+    doSearch();
+}
+
+// ============ Stock Search & Auto-complete ============
+let searchTimeout = null;
+
+document.getElementById('stockInput').addEventListener('input', function(e) {
+    const value = e.target.value.trim();
+    
+    if (searchTimeout) clearTimeout(searchTimeout);
+    
+    if (!value) {
+        document.getElementById('searchDropdown').style.display = 'none';
+        return;
+    }
+    
+    searchTimeout = setTimeout(() => {
+        performStockSearch(value);
+    }, 300);
+});
+
+document.getElementById('stockInput').addEventListener('blur', function() {
+    setTimeout(() => {
+        document.getElementById('searchDropdown').style.display = 'none';
+    }, 200);
+});
+
+document.getElementById('stockInput').addEventListener('focus', function() {
+    const value = this.value.trim();
+    if (value && value.length >= 1) {
+        performStockSearch(value);
+    }
+});
+
+async function performStockSearch(keyword) {
+    try {
+        const res = await fetch('/api/search/' + encodeURIComponent(keyword));
+        const data = await res.json();
+        
+        const dropdown = document.getElementById('searchDropdown');
+        
+        if (data.results.length === 0) {
+            if (/^\d{6}$/.test(keyword)) {
+                const market = keyword.startsWith('6') ? 'sh' : 'sz';
+                dropdown.innerHTML = `<div class="search-dropdown-item" onclick="selectStock('${market}.${keyword}', '新股票 ${keyword}')">
+                    <span class="search-dropdown-name">🆕 新股票 ${keyword}</span>
+                    <span class="search-dropdown-code">${market}.${keyword}</span>
+                </div>
+                <div class="search-dropdown-hint">点击使用此代码进行分析</div>`;
+            } else {
+                dropdown.innerHTML = '<div class="search-dropdown-hint">未找到匹配的股票</div>';
+            }
+            dropdown.style.display = 'block';
+            return;
+        }
+        
+        let html = '';
+        data.results.forEach(item => {
+            const isNewStock = item.match_type === 'new_stock';
+            const nameClass = isNewStock ? 'search-dropdown-name' : 'search-dropdown-name';
+            
+            html += `<div class="search-dropdown-item${isNewStock ? ' new-stock-item' : ''}" onclick="selectStock('${item.code}', '${item.name}')">
+                <span class="${nameClass}">${item.name}</span>
+                <span class="search-dropdown-code">${item.code}</span>
+            </div>`;
+        });
+        
+        dropdown.innerHTML = html;
+        dropdown.style.display = 'block';
+    } catch(e) {
+        console.error('Search error:', e);
+    }
+}
+
+function selectStock(code, name) {
+    document.getElementById('stockInput').value = code;
+    document.getElementById('searchDropdown').style.display = 'none';
+}
+
+function normalizeAndValidate(code) {
+    if (!code) return null;
+    
+    const input = code.trim();
+    
+    if (/^\d{6}$/.test(input)) {
+        return input.startsWith('6') ? 'sh.' + input : 'sz.' + input;
+    }
+    
+    if (/^[a-zA-Z]+\.\d{6}$/.test(input)) {
+        return input.toLowerCase();
+    }
+    
+    return input;
+}
+
+
+// ============ Real-time Analysis ============
+function startLiveAnalysis() {
+    const rawCode = document.getElementById('stockInput').value.trim();
+    if (!rawCode) { alert('请输入股票代码或名称'); return; }
+    
+    let code = normalizeAndValidate(rawCode);
+    if (!code) { alert('请输入有效的股票代码或名称'); return; }
+    
+    currentAnalysisStock = code;
+    
+    document.getElementById('analysisProgress').style.display = 'block';
+    document.getElementById('progressStock').textContent = code;
+    document.getElementById('progressBar').style.width = '0%';
+    document.getElementById('progressMessage').textContent = '准备开始...';
+    document.getElementById('progressLog').innerHTML = '';
+    
+    for (let i = 1; i <= 5; i++) {
+        document.getElementById('step' + i).querySelector('.progress-step-icon').className = 'progress-step-icon';
+        document.getElementById('step' + i).querySelector('.progress-step-label').className = 'progress-step-label';
+    }
+    
+    document.getElementById('resultArea').style.display = 'none';
+    document.getElementById('emptyState').style.display = 'none';
+    
+    if (analysisEventSource) {
+        analysisEventSource.close();
+    }
+    
+    analysisEventSource = new EventSource('/api/analyze/' + code);
+    
+    analysisEventSource.onmessage = function(e) {
+        const data = JSON.parse(e.data);
+        updateAnalysisProgress(data);
+    };
+    
+    analysisEventSource.onerror = function(e) {
+        if (currentProgress >= 100 || currentStep === '完成') {
+            addLogEntry('分析流程结束', 'info');
+        } else {
+            console.error('SSE Error:', e);
+            addLogEntry('连接中断', 'error');
+        }
+        analysisEventSource.close();
+    };
+}
+
+function updateAnalysisProgress(data) {
+    const { step, progress, message, details } = data;
+    
+    currentProgress = progress;
+    currentStep = step;
+    
+    document.getElementById('progressBar').style.width = Math.max(0, progress) + '%';
+    document.getElementById('progressMessage').textContent = message;
+    
+    const stepMap = {
+        '数据准备': 1, '证据包': 2, '专家分析': 3, '辩论': 4, '辩论完成': 4, '报告生成': 5, '完成': 5, '错误': -1
+    };
+    const stepNum = stepMap[step] || 0;
+    
+    for (let i = 1; i <= 5; i++) {
+        const icon = document.getElementById('step' + i).querySelector('.progress-step-icon');
+        const label = document.getElementById('step' + i).querySelector('.progress-step-label');
+        if (i < stepNum) {
+            icon.className = 'progress-step-icon done';
+            icon.textContent = '✓';
+            label.className = 'progress-step-label';
+        } else if (i === stepNum) {
+            icon.className = 'progress-step-icon active';
+            icon.textContent = i === 5 && step === '完成' ? '✓' : (i === 1 ? '📊' : i === 2 ? '📋' : i === 3 ? '🤖' : i === 4 ? '⚔️' : '📝');
+            label.className = 'progress-step-label active';
+        } else {
+            icon.className = 'progress-step-icon';
+            icon.textContent = i === 1 ? '📊' : i === 2 ? '📋' : i === 3 ? '🤖' : i === 4 ? '⚔️' : '📝';
+            label.className = 'progress-step-label';
+        }
+    }
+    
+    const isSuccess = progress === 100;
+    const isError = progress === -1;
+    addLogEntry(message, isSuccess ? 'success' : isError ? 'error' : '');
+    
+    if (progress === 100) {
+        addLogEntry('分析完成！正在加载结果...', 'success');
+        setTimeout(() => {
+            if (analysisEventSource) analysisEventSource.close();
+            loadStocks();
+            setTimeout(() => {
+                doSearch().catch(e => {
+                    addLogEntry('报告加载中，请稍后点击"查看报告"', 'error');
+                    document.getElementById('progressMessage').textContent = '✅ 分析完成！请点击"查看报告"按钮查看结果';
+                });
+            }, 2000);
+        }, 1500);
+    } else if (progress === -1) {
+        if (analysisEventSource) analysisEventSource.close();
+    }
+}
+
+function addLogEntry(message, type) {
+    const log = document.getElementById('progressLog');
+    const time = new Date().toLocaleTimeString();
+    const entry = document.createElement('div');
+    entry.className = 'progress-log-entry ' + type;
+    entry.innerHTML = `<span class="time">[${time}]</span>${message}`;
+    log.appendChild(entry);
+    log.scrollTop = log.scrollHeight;
+}
+
+function cancelAnalysis() {
+    if (analysisEventSource) {
+        analysisEventSource.close();
+        analysisEventSource = null;
+    }
+    document.getElementById('analysisProgress').style.display = 'none';
+    addLogEntry('分析已取消', 'error');
+}
+
+// ============ Report Search ============
+async function doSearch() {
+    const code = document.getElementById('stockInput').value.trim();
+    if (!code) return;
+    lastCode = code;
+
+    document.getElementById('emptyState').style.display = 'none';
+    document.getElementById('resultArea').style.display = 'none';
+    document.getElementById('tradeCard').style.display = 'none';
+    document.getElementById('loadingOverlay').style.display = 'flex';
+    document.getElementById('loadingText').textContent = `正在分析 ${code}...`;
+
+    try {
+        const res = await fetch(`/api/report/${code}`);
+        document.getElementById('loadingOverlay').style.display = 'none';
+        if (!res.ok) {
+            showEmpty('未找到该股票的分析报告');
+            return;
+        }
+        const data = await res.json();
+        if (data.error) { showEmpty(data.error); return; }
+        render(data);
+    } catch(e) {
+        console.error(e);
+        document.getElementById('loadingOverlay').style.display = 'none';
+        showEmpty('获取报告失败，请稍后重试');
+    }
+}
+
+function showEmpty(msg) {
+    document.getElementById('resultArea').style.display = 'none';
+    document.getElementById('emptyState').style.display = 'block';
+    document.getElementById('emptyState').innerHTML = `<div class="empty-icon">📭</div><div class="empty-title">${msg}</div>`;
+}
+
+function render(d) {
+    const dec = d.decision;
+    const action = dec.action || 'HOLD';
+
+    // Banner
+    const banner = document.getElementById('decisionBanner');
+    banner.className = `decision-banner ${action}`;
+    const badge = document.getElementById('actionBadge');
+    badge.textContent = action;
+    badge.className = `action-badge ${action}`;
+    document.getElementById('metricConf').textContent = (dec.confidence * 100).toFixed(0) + '%';
+    document.getElementById('metricScore').textContent = dec.score;
+    const voteStr = Object.entries(dec.votes).map(([k,v]) => `${k}=${v}`).join(' / ');
+    document.getElementById('metricVotes').textContent = voteStr;
+
+    // Evidence
+    const evList = document.getElementById('evidenceList');
+    evList.innerHTML = d.evidence.length
+        ? d.evidence.map(e => `<li>${e}</li>`).join('')
+        : '<li style="color:#94a3b8;">暂无汇聚证据</li>';
+
+    // Failure Path
+    document.getElementById('failurePath').textContent = d.failure_path || '暂无';
+
+    // Watch Conditions
+    const watchSec = document.getElementById('watchSection');
+    if (d.watch_conditions.length > 0) {
+        watchSec.style.display = 'block';
+        document.getElementById('watchList').innerHTML = d.watch_conditions.map(w => `<li>${w}</li>`).join('');
+    } else { watchSec.style.display = 'none'; }
+
+    // Rejection Factors
+    const rejSec = document.getElementById('rejectionSection');
+    if (d.rejection_factors.length > 0) {
+        rejSec.style.display = 'block';
+        document.getElementById('rejectionList').innerHTML = d.rejection_factors.map(r => `<li>${r}</li>`).join('');
+    } else { rejSec.style.display = 'none'; }
+
+    // Voting Chart
+    renderChart(dec.votes);
+
+    // Experts
+    document.getElementById('expertCount').textContent = `(${d.experts.length}位)`;
+    const el = document.getElementById('expertList');
+    if (d.experts.length === 0) {
+        el.innerHTML = '<div style="padding:16px;text-align:center;color:#94a3b8;">暂无专家观点</div>';
+    } else {
+        el.innerHTML = d.experts.map(ex => {
+            const cls = ex.decision;
+            const minorityCls = ex.is_minority ? ' minority' : '';
+            return `<div class="expert-card ${cls}${minorityCls}">
+                <div class="expert-row">
+                    <div class="expert-info">
+                        <span class="expert-avatar">${ex.avatar}</span>
+                        <span class="expert-name">${ex.name}</span>
+                        <span class="expert-style">${ex.style}</span>
+                    </div>
+                    <span class="expert-badge ${cls}">${ex.decision}</span>
+                </div>
+                <div class="conf-bar"><div class="conf-fill ${cls}" style="width:${(ex.confidence*100).toFixed(0)}%"></div></div>
+                <div class="expert-thesis">${ex.thesis || '暂无分析'}</div>
+                ${ex.evidence ? `<div class="expert-evidence">证据: ${ex.evidence}</div>` : ''}
+            </div>`;
+        }).join('');
+    }
+
+    // Trading
+    const tradeCard = document.getElementById('tradeCard');
+    const tradeContent = document.getElementById('tradeContent');
+    if (d.trading.has_signal) {
+        tradeCard.style.display = 'block';
+        tradeContent.innerHTML = `
+            <div class="trade-row"><span class="trade-label">入场价</span><span class="trade-value">${d.trading.entry_price} 元</span></div>
+            <div class="trade-row"><span class="trade-label">止损价</span><span class="trade-value">${d.trading.stop_loss} 元</span></div>
+            <div class="trade-row"><span class="trade-label">仓位</span><span class="trade-value">${d.trading.position}%</span></div>`;
+    } else if (d.trading.reason) {
+        tradeCard.style.display = 'block';
+        tradeContent.innerHTML = `<div class="trade-skip">${d.trading.reason}</div>`;
+    } else {
+        tradeCard.style.display = 'none';
+    }
+
+    // Load debate data
+    loadDebateData(lastCode);
+
+    document.getElementById('resultArea').style.display = 'block';
+}
+
+// ============ Debate Functions ============
+let debateData = null;
+let currentDebateTab = 'thinking';
+
+async function loadDebateData(code) {
+    const section = document.getElementById('debateSection');
+    try {
+        const res = await fetch(`/api/debate/${code}`);
+        if (!res.ok) { section.style.display = 'none'; return; }
+        debateData = await res.json();
+        section.style.display = 'block';
+        renderDebateData();
+        document.getElementById('debateContent').style.display = 'block';
+        document.getElementById('debateArrow').classList.add('open');
+    } catch(e) {
+        section.style.display = 'none';
+    }
+}
+
+function toggleDebate() {
+    const content = document.getElementById('debateContent');
+    const arrow = document.getElementById('debateArrow');
+    if (content.style.display === 'none') {
+        content.style.display = 'block';
+        arrow.classList.add('open');
+    } else {
+        content.style.display = 'none';
+        arrow.classList.remove('open');
+    }
+}
+
+function switchDebateTab(tab) {
+    currentDebateTab = tab;
+    document.querySelectorAll('.debate-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+    document.getElementById('panelThinking').style.display = tab === 'thinking' ? 'block' : 'none';
+    document.getElementById('panelRounds').style.display = tab === 'rounds' ? 'block' : 'none';
+    document.getElementById('panelChanges').style.display = tab === 'changes' ? 'block' : 'none';
+}
+
+function getExpertAvatar(id) {
+    const map = { buffett: '👨‍💼', munger: '🧠', howard_marks: '📊', graham_deep_value: '📈', lynch: '💡', dalio: '🔄', simon: '🎯', fischer: '💰', klarman: '🛡️', greenblatt: '🎲', ashare_market_expert: '🇨🇳', industry_mechanism_expert: '🏭' };
+    return map[id] || '🔍';
+}
+
+function getExpertName(id) {
+    const map = { buffett: '巴菲特', munger: '芒格', howard_marks: '马克斯', graham_deep_value: '格雷厄姆', lynch: '林奇', dalio: '达利欧', simon: '欧奈尔', fischer: '费雪', klarman: '卡拉曼', greenblatt: '格林布拉特', ashare_market_expert: 'A股专家', industry_mechanism_expert: '行业专家' };
+    return map[id] || id;
+}
+
+function renderDebateData() {
+    if (!debateData) return;
+    renderThinkingPanel();
+    renderRoundsPanel();
+    renderChangesPanel();
+}
+
+function renderThinkingPanel() {
+    const panel = document.getElementById('panelThinking');
+    const analyses = debateData.independent_analyses || [];
+    if (analyses.length === 0) {
+        panel.innerHTML = '<div class="no-data">暂无思维链数据</div>';
+        return;
+    }
+    panel.innerHTML = analyses.map((a, idx) => {
+        const avatar = a.avatar || getExpertAvatar(a.id);
+        const name = a.name || getExpertName(a.id);
+        const style = a.style || '';
+        const dec = a.decision || '';
+        const thesis = a.thesis || '';
+        const reasoning = (a.reasoning || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return `<div class="thinking-card">
+            <div class="thinking-header" onclick="toggleThinking(${idx})">
+                <div class="thinking-header-left">
+                    <span class="thinking-avatar">${avatar}</span>
+                    <span class="thinking-name">${name}</span>
+                    <span class="thinking-style">${style}</span>
+                </div>
+                <div class="thinking-header-right">
+                    <span class="thinking-decision ${dec}">${dec}</span>
+                    <span class="thinking-expand" id="thinkingExpand${idx}">▼</span>
+                </div>
+            </div>
+            <div class="thinking-body" id="thinkingBody${idx}">
+                ${thesis ? `<div class="thinking-thesis">${thesis}</div>` : ''}
+                ${reasoning ? `<div class="thinking-reasoning">${reasoning}</div>` : '<div style="color:#94a3b8;">暂无思维链</div>'}
+            </div>
+        </div>`;
+    }).join('');
+}
+
+function toggleThinking(idx) {
+    const body = document.getElementById(`thinkingBody${idx}`);
+    const expand = document.getElementById(`thinkingExpand${idx}`);
+    body.classList.toggle('open');
+    expand.classList.toggle('open');
+}
+
+function renderRoundsPanel() {
+    const panel = document.getElementById('panelRounds');
+    const rounds = debateData.debate_rounds || [];
+    if (rounds.length === 0) {
+        panel.innerHTML = '<div class="no-data">⚡ 专家初始意见一致，无需辩论直接裁决</div>';
+        return;
+    }
+    panel.innerHTML = rounds.map((r, ri) => {
+        const responses = (r.responses || []).map(resp => {
+            const avatar = resp.avatar || getExpertAvatar(resp.id);
+            const name = resp.name || getExpertName(resp.id);
+            const dec = resp.decision || '';
+            const reasoning = (resp.reasoning || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            return `<div class="round-response">
+                <div class="round-response-header">
+                    <div class="round-response-left">
+                        <span class="round-response-avatar">${avatar}</span>
+                        <span class="round-response-name">${name}</span>
+                    </div>
+                    <span class="thinking-decision ${dec}">${dec}</span>
+                </div>
+                ${reasoning ? `<div class="round-response-reasoning collapsed" onclick="this.classList.toggle('collapsed')">${reasoning}</div>` : ''}
+            </div>`;
+        }).join('');
+        return `<div class="round-card">
+            <div class="round-header">
+                <span class="round-title">第 ${r.round} 轮辩论</span>
+                <span class="round-votes">${(r.responses || []).length} 位专家参与</span>
+            </div>
+            <div class="round-responses">${responses || '<div class="no-data">无回应</div>'}</div>
+        </div>`;
+    }).join('');
+}
+
+function renderChangesPanel() {
+    const panel = document.getElementById('panelChanges');
+    const changes = debateData.position_changes || [];
+    if (changes.length === 0) {
+        panel.innerHTML = '<div class="no-data">⚡ 专家初始意见一致，无立场变化</div>';
+        return;
+    }
+    panel.innerHTML = `<div class="change-timeline">${changes.map(c => {
+        const name = getExpertName(c.expert);
+        const avatar = getExpertAvatar(c.expert);
+        return `<div class="change-item">
+            <div class="change-expert">${avatar} ${name}</div>
+            <div class="change-flow">
+                <span class="change-from ${c.from}">${c.from}</span>
+                <span class="change-arrow">→</span>
+                <span class="change-to ${c.to}">${c.to}</span>
+            </div>
+        </div>`;
+    }).join('')}</div>`;
+}
+
+function renderChart(votes) {
+    const ctx = document.getElementById('votingChart').getContext('2d');
+    if (chart) chart.destroy();
+
+    const colorMap = {
+        BUY: '#10b981', HOLD: '#f59e0b', REJECT: '#ef4444',
+        SETUP: '#3b82f6', WATCH: '#8b5cf6'
+    };
+    const labelMap = {
+        BUY: '买入', HOLD: '持有', REJECT: '拒绝',
+        SETUP: '待触发', WATCH: '观察'
+    };
+
+    const labels = Object.keys(votes).map(k => labelMap[k] || k);
+    const values = Object.values(votes);
+    const colors = Object.keys(votes).map(k => colorMap[k] || '#94a3b8');
+
+    chart = new Chart(ctx, {
+        type: 'doughnut',
+        data: { labels, datasets: [{ data: values, backgroundColor: colors, borderWidth: 0 }] },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { 
+                legend: { 
+                    position: 'bottom', 
+                    labels: { 
+                        color: '#475569', 
+                        padding: 16, 
+                        font: { size: 12 } 
+                    } 
+                } 
+            },
+            cutout: '55%'
+        }
+    });
+}
+
+async function updateFilter() {
+    const cfg = {
+        show_confidence_threshold: parseFloat(document.getElementById('filterConf').value),
+        max_expert_opinions: parseInt(document.getElementById('filterMaxExperts').value),
+        highlight_conflicting: document.getElementById('filterConflict').classList.contains('on')
+    };
+    try {
+        await fetch('/api/filter/config', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(cfg) });
+        if (lastCode) doSearch();
+    } catch(e) { console.error(e); }
+}
+</script>
+</body>
+</html>

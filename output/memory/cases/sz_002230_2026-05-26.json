@@ -1,0 +1,110 @@
+{
+  "case_id": "sz_002230_2026-05-26",
+  "timestamp": "2026-05-26T12:21:04.479819",
+  "tags": [
+    "merger",
+    "financial",
+    "transformation",
+    "tech",
+    "industry:I65软件和信息技术服务业（人工智能（语音/认知计算））"
+  ],
+  "final_action": "WATCH",
+  "process_score": 0.56,
+  "dimension_scores": {
+    "evidence_quality": 0.171,
+    "task_closure": 0.1,
+    "debate_effectiveness": 0.4,
+    "belief_discipline": 0.7,
+    "expert_incrementality": 1.0,
+    "data_quality_handling": 0.85,
+    "historical_reasoning": 0.8,
+    "mechanism_explanation": 0.85,
+    "scenario_diversity": 0.9,
+    "trigger_condition": 0.9
+  },
+  "lessons": [
+    "辩论未产生实质影响，可能需要更强的证据注入或更尖锐的争议设定"
+  ],
+  "policy_updates": [
+    {
+      "policy": "raise_secretary_priority",
+      "trigger": "task_closure < 0.6",
+      "action": "提高 DataSecretary 和 SecretarySolver 优先级"
+    }
+  ],
+  "major_failures": [
+    "buffett: 引用证据不足（0条）",
+    "munger: 引用证据不足（0条）",
+    "howard_marks: 引用证据不足（0条）",
+    "graham_deep_value: 引用证据不足（0条）",
+    "lynch: 引用证据不足（0条）",
+    "ashare_market_expert: 引用证据不足（0条）",
+    "industry_mechanism_expert: 引用证据不足（0条）",
+    "buffett: thesis 无具体数字引用"
+  ],
+  "major_successes": [
+    "任务解决率: 0/9 完全解决, 0 部分解决, 9 失败, 0 转交",
+    "数据质量守门员检测到 4 个严重问题",
+    "已暂停 1 个字段: leverage",
+    "推演层检索到 3 条历史相似案例",
+    "2 条案例相似度≥50%"
+  ],
+  "core_disputes": [
+    {
+      "question": "公司的盈利波动主要来自行业周期，还是自身竞争力不足？",
+      "why_it_matters": "决定当前低迷是暂时的还是持久的"
+    },
+    {
+      "question": "当前低估值是在定价\"短期压力\"还是\"长期平庸\"？",
+      "why_it_matters": "决定低估值是安全边际还是价值陷阱"
+    },
+    {
+      "question": "公司是否有可验证的改善路径（产品升级、客户扩张、治理改善）？",
+      "why_it_matters": "决定是否值得等待和跟踪"
+    }
+  ],
+  "belief_snapshot": {
+    "buffett": {
+      "stance": "BUY",
+      "confidence": 0.6,
+      "thesis": "基于Warren Buffett (沃伦巴菲特)投资哲学的分析",
+      "evidence_quality_score": 0.7
+    },
+    "munger": {
+      "stance": "HOLD",
+      "confidence": 0.6,
+      "thesis": "基于Charlie Munger (查理芒格)投资哲学的分析",
+      "evidence_quality_score": 0.7
+    },
+    "howard_marks": {
+      "stance": "HOLD",
+      "confidence": 0.5,
+      "thesis": "基于Howard Marks (霍华德马克斯)投资哲学的分析",
+      "evidence_quality_score": 0.7
+    },
+    "graham_deep_value": {
+      "stance": "HOLD",
+      "confidence": 0.5,
+      "thesis": "基于Benjamin Graham (本杰明格雷厄姆 - 深度价值)投资哲学的分析",
+      "evidence_quality_score": 0.7
+    },
+    "lynch": {
+      "stance": "HOLD",
+      "confidence": 0.5,
+      "thesis": "基于Peter Lynch (彼得林奇)投资哲学的分析",
+      "evidence_quality_score": 0.7
+    },
+    "ashare_market_expert": {
+      "stance": "HOLD",
+      "confidence": 0.5,
+      "thesis": "基于A股市场结构专家投资哲学的分析",
+      "evidence_quality_score": 0.7
+    },
+    "industry_mechanism_expert": {
+      "stance": "HOLD",
+      "confidence": 0.5,
+      "thesis": "基于行业机制专家投资哲学的分析",
+      "evidence_quality_score": 0.7
+    }
+  }
+}

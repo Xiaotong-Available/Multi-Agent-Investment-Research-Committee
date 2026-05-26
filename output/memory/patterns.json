@@ -1,0 +1,87 @@
+[
+  {
+    "pattern_id": "merger_valuation_distortion",
+    "trigger_tags": [
+      "并购",
+      "重组",
+      "merger",
+      "acquisition"
+    ],
+    "recommended_actions": [
+      "优先做 pro forma earnings",
+      "优先算 forward PE",
+      "不要直接用 TTM PE 下结论",
+      "检查商誉占比和一次性损益"
+    ],
+    "confidence": 0.95,
+    "case_count": 25,
+    "lessons_from_cases": [
+      "高估值扩张案例必须优先计算 forward / pro forma PE",
+      "辩论未产生实质影响，可能需要更强的证据注入或更尖锐的争议设定",
+      "并购案例应优先做口径还原和 pro forma 估值"
+    ],
+    "created_at": "2026-04-19T21:33:35.912865"
+  },
+  {
+    "pattern_id": "high_valuation_verification",
+    "trigger_tags": [
+      "高估值",
+      "high_valuation"
+    ],
+    "recommended_actions": [
+      "必须计算 forward PE",
+      "检查估值扩张是否由盈利驱动",
+      "对比同行估值水平"
+    ],
+    "confidence": 0.9000000000000002,
+    "case_count": 7,
+    "lessons_from_cases": [
+      "高估值扩张案例必须优先计算 forward / pro forma PE",
+      "辩论未产生实质影响，可能需要更强的证据注入或更尖锐的争议设定",
+      "并购案例应优先做口径还原和 pro forma 估值"
+    ],
+    "created_at": "2026-04-19T21:33:35.912865"
+  },
+  {
+    "pattern_id": "cyclical_timing",
+    "trigger_tags": [
+      "cyclical",
+      "周期"
+    ],
+    "recommended_actions": [
+      "判断当前处于周期什么位置",
+      "使用正常化盈利而非当期盈利",
+      "关注利润率回归中位数的速度"
+    ],
+    "confidence": 0.95,
+    "case_count": 10,
+    "lessons_from_cases": [
+      "辩论未产生实质影响，可能需要更强的证据注入或更尖锐的争议设定",
+      "并购案例应优先做口径还原和 pro forma 估值",
+      "高估值扩张案例必须优先计算 forward / pro forma PE"
+    ],
+    "created_at": "2026-04-19T22:19:44.923682"
+  },
+  {
+    "pattern_id": "financial_sector_special",
+    "trigger_tags": [
+      "金融",
+      "银行",
+      "保险",
+      "financial"
+    ],
+    "recommended_actions": [
+      "关注资本充足率和拨备覆盖率",
+      "使用 PB 而非 PE 作为主估值工具",
+      "检查表外风险和关联交易"
+    ],
+    "confidence": 0.95,
+    "case_count": 21,
+    "lessons_from_cases": [
+      "辩论未产生实质影响，可能需要更强的证据注入或更尖锐的争议设定",
+      "并购案例应优先做口径还原和 pro forma 估值",
+      "高估值扩张案例必须优先计算 forward / pro forma PE"
+    ],
+    "created_at": "2026-04-19T22:19:44.923682"
+  }
+]
